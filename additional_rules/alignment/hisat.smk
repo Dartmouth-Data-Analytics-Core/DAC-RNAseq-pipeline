@@ -3,8 +3,8 @@ rule alignment:
     HISAT2 alignment
     """
     input:
-        R1_FASTQ_INPUT,
-        R2_FASTQ_INPUT if config["layout"] == "paired" else [],
+        r1 = R1_FASTQ_INPUT,
+        r2 = R2_FASTQ_INPUT if config["layout"] == "paired" else [],
     output:
         "alignment/{sample}.srt.bam",
         "alignment/{sample}.srt.bam.bai",
@@ -16,7 +16,8 @@ rule alignment:
         aligner_index = config["aligner_index"],
         samtools = config["samtools_path"],
         fastq_1_flag = '-1' if config['layout'] == 'paired' else '-U',
-        fastq_2 = '-2 trimming/{sample}.R2.trim.fastq.gz' if config['layout'] == 'paired' else '',
+        #----- align the declared inputs: RiboDetector's rRNA-filtered reads when remove_rRNA is true, else the trimmed reads
+        fastq_2 = lambda wildcards, input: f"-2 {input.r2}" if config['layout'] == 'paired' else '',
     conda:
         "../../env_config/rna_alignment.yaml",
     container: "docker://ghcr.io/dartmouth-data-analytics-core/rna_alignment:2.0"
@@ -28,7 +29,7 @@ rule alignment:
             --rg-id {params.sample} \
             --rg SM:{params.sample} \
             --rg LB:{params.sample} \
-            {params.fastq_1_flag} trimming/{params.sample}.R1.trim.fastq.gz \
+            {params.fastq_1_flag} {input.r1} \
             {params.fastq_2} \
             -p {resources.cpus} \
             --summary-file alignment/{params.sample}.hisat.summary.txt | \
