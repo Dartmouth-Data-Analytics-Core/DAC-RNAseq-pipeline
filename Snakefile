@@ -1,5 +1,5 @@
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# GDSC Bulk RNASeq Pipieline v2.0.1
+# GDSC Bulk RNASeq Pipieline v2.0.3
 #
 # Pipeline for the preprocessing and QC of Bulk RNASeq data
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
