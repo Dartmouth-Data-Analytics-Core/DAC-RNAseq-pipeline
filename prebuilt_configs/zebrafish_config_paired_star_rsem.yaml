@@ -69,4 +69,4 @@ annotation_gtf: "/dartfs/rc/nosnapshots/G/GMBSR_refs/Drerio/danRer11/downloads/V
 aligner_index: '/dartfs/rc/nosnapshots/G/GMBSR_refs/Drerio/danRer11/rna_index/STAR_index/danRer11.primary'
 picard_refflat: '/dartfs/rc/nosnapshots/G/GMBSR_refs/Drerio/danRer11/annotation/picard/danRer11.primary.refFlat'
 picard_rrna_list: '/dartfs/rc/nosnapshots/G/GMBSR_refs/Drerio/danRer11/annotation/picard/danRer11.primary.rRNA.interval.list'human_config_paired_star_rsem
-rsem_ref_path: '/dartfs/rc/nosnapshots/G/GMBSR_refs/Drerio/danRer11/rna_index/RSEM_index'
+rsem_ref_path: '/dartfs/rc/nosnapshots/G/GMBSR_refs/Drerio/danRer11/rna_index/RSEM_index/danRer11.primary'
